@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mon-appli
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mon-appli
+  template:
+    metadata:
+      labels:
+        app: mon-appli
+    spec:
+      containers:
+      - name: mon-conteneur
+        image: YOUR_DOCKERHUB/backend:latest
+        ports:
+        - containerPort: 5000
